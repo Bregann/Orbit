@@ -8,8 +8,8 @@
 
   <ItemGroup>
     <PackageReference Include="Hangfire.Core" Version="1.8.25" />
-    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.14" />
-    <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.100">
+    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.15" />
+    <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.101">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
