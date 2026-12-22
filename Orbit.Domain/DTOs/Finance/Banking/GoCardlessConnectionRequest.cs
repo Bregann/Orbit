@@ -3,6 +3,7 @@ namespace Orbit.Domain.DTOs.Finance.Banking
     public class GoCardlessInitiateConnectionRequest
     {
         public required string InstitutionId { get; set; }
+        public bool IsMobile { get; set; } = false;
     }
 
     public class GoCardlessInitiateConnectionResponse

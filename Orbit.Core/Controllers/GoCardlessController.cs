@@ -27,7 +27,7 @@ namespace Orbit.Core.Controllers
         [HttpPost]
         public async Task<ActionResult<GoCardlessInitiateConnectionResponse>> InitiateConnection([FromBody] GoCardlessInitiateConnectionRequest request)
         {
-            var result = await goCardlessService.InitiateConnection(request.InstitutionId);
+            var result = await goCardlessService.InitiateConnection(request.InstitutionId, request.IsMobile);
             return Ok(result);
         }
 

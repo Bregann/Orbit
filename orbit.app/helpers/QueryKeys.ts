@@ -27,6 +27,10 @@ export enum QueryKeys {
   AllPotData = 'allPotData',
   UnprocessedTransactions = 'unprocessedTransactions',
 
+  // ── Bank Connections ──
+  BankConnectionStatus = 'bankConnectionStatus',
+  BankInstitutions = 'bankInstitutions',
+
   // ── Assets ──
   Assets = 'assets',
   AssetCategories = 'assetCategories',

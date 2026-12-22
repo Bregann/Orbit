@@ -217,9 +217,8 @@ export default function GoCardlessIntegration() {
                       variant="light"
                       color="yellow"
                       leftSection={<IconRefresh size={14} />}
-                      onClick={() => {
-                        setShowBankSelector(true)
-                      }}
+                      loading={isConnecting}
+                      onClick={() => handleConnect(conn.institutionId)}
                     >
                       Reconnect
                     </Button>
@@ -248,9 +247,8 @@ export default function GoCardlessIntegration() {
                       variant="light"
                       color="red"
                       leftSection={<IconRefresh size={14} />}
-                      onClick={() => {
-                        setShowBankSelector(true)
-                      }}
+                      loading={isConnecting}
+                      onClick={() => handleConnect(conn.institutionId)}
                     >
                       Reconnect
                     </Button>

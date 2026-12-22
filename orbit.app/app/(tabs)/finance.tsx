@@ -1,3 +1,4 @@
+import { BankConnectionWarning } from '@/components/banking/BankConnectionWarning';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { IconSymbol } from '@/components/ui/icon-symbol';
@@ -210,6 +211,8 @@ export default function FinanceScreen() {
             <ThemedText type="title">Finance Overview</ThemedText>
             <ThemedText style={commonStyles.subtitle}>Track your income, expenses, and manage transactions</ThemedText>
           </View>
+
+          <BankConnectionWarning />
 
           {/* Current Month Summary */}
           <View style={styles.sectionHeader}>

@@ -1,6 +1,7 @@
 // context/AuthContext.tsx
 'use client'
 
+import { getSafeNextPath } from '@/helpers/loginRedirectHelper'
 import { doPost } from '@/helpers/apiClient'
 import { isTokenExpired, decodeJwt } from '@/helpers/jwtHelper'
 import { useRouter } from 'next/navigation'
@@ -117,7 +118,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         }
       }
 
-      router.replace('/')
+      router.replace(getSafeNextPath(window.location.search))
       return true
     }
     return false

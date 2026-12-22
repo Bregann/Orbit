@@ -20,6 +20,10 @@ namespace Orbit.Domain.Services.Finance
     {
         private const int ExpiryWarningDays = 14;
 
+        // These must match the pages in orbit.web/app/gocardless-callback
+        private const string WebCallbackPath = "/gocardless-callback";
+        private const string MobileCallbackPath = "/gocardless-callback/app";
+
         public async Task<GoCardlessConnectionStatusDto> GetConnectionStatus()
         {
             var connections = await context.GoCardlessBankConnections
@@ -62,7 +66,7 @@ namespace Orbit.Domain.Services.Finance
             return await bankApiHelper.GetGoCardlessInstitutions(accessToken, country);
         }
 
-        public async Task<GoCardlessInitiateConnectionResponse> InitiateConnection(string institutionId)
+        public async Task<GoCardlessInitiateConnectionResponse> InitiateConnection(string institutionId, bool isMobile = false)
         {
             Log.Information($"[GoCardless] Initiating connection for institution {institutionId}");
 
@@ -81,8 +85,10 @@ namespace Orbit.Domain.Services.Finance
                 throw new BadRequestException("Failed to create bank access agreement");
             }
 
-            // Get redirect URL from environmental settings
-            var redirectUrl = environmentalSettingHelper.GetEnvironmentalSettingValue(EnvironmentalSettingEnum.GoCardlessRedirectUri);
+            // Only the site address comes from the setting. The path is fixed here so a stale
+            // path in the database can't send the user back from their bank to a 404
+            var configuredUrl = environmentalSettingHelper.GetEnvironmentalSettingValue(EnvironmentalSettingEnum.GoCardlessRedirectUri);
+            var redirectUrl = new Uri(new Uri(configuredUrl), isMobile ? MobileCallbackPath : WebCallbackPath).ToString();
 
             // Create requisition
             var requisition = await bankApiHelper.CreateRequisition(accessToken, agreement.Id, institutionId, redirectUrl);

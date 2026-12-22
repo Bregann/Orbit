@@ -1,3 +1,4 @@
+import { BankConnectionWarning } from '@/components/banking/BankConnectionWarning';
 import { EventItem } from '@/components/dashboard/EventItem';
 import { MoodButton } from '@/components/dashboard/MoodButton';
 import { QuickActionButton } from '@/components/dashboard/QuickActionButton';
@@ -107,6 +108,8 @@ export default function DashboardScreen() {
           <ThemedText type="title">Dashboard</ThemedText>
           <ThemedText style={styles.subtitle}>At a Glance</ThemedText>
         </View>
+
+        <BankConnectionWarning />
 
         {/* Mood Warning Banner */}
         {!moodData?.hasMoodToday && (

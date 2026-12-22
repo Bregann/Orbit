@@ -1,3 +1,5 @@
+import { getLoginUrl } from './loginRedirectHelper'
+
 let API_BASE_URL = 'https://orbit.bregan.me'
 
 if (process.env.NODE_ENV === 'development') {
@@ -87,7 +89,7 @@ async function doRequest<T>(
             document.cookie = 'refreshToken=; Max-Age=0; path=/'
             // Use setTimeout to avoid blocking the request
             setTimeout(() => {
-              window.location.href = '/login'
+              window.location.href = getLoginUrl(window.location.pathname, window.location.search)
             }, 100)
           }
           return {
@@ -222,7 +224,7 @@ export async function doGetBlob(endpoint: string, options?: RequestOptions): Pro
             document.cookie = 'accessToken=; Max-Age=0; path=/'
             document.cookie = 'refreshToken=; Max-Age=0; path=/'
             setTimeout(() => {
-              window.location.href = '/login'
+              window.location.href = getLoginUrl(window.location.pathname, window.location.search)
             }, 100)
           }
           throw new Error('Session expired. Please log in again.')
@@ -307,7 +309,7 @@ export async function doPostFormData<T>(
             document.cookie = 'accessToken=; Max-Age=0; path=/'
             document.cookie = 'refreshToken=; Max-Age=0; path=/'
             setTimeout(() => {
-              window.location.href = '/login'
+              window.location.href = getLoginUrl(window.location.pathname, window.location.search)
             }, 100)
           }
           return {
