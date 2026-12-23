@@ -6,7 +6,7 @@ namespace Orbit.Domain.Interfaces.Api.Finance
     {
         Task<GoCardlessConnectionStatusDto> GetConnectionStatus();
         Task<List<GoCardlessInstitution>?> GetInstitutions(string country);
-        Task<GoCardlessInitiateConnectionResponse> InitiateConnection(string institutionId);
+        Task<GoCardlessInitiateConnectionResponse> InitiateConnection(string institutionId, bool isMobile = false);
         Task CompleteConnection(string requisitionId);
         Task DisconnectBank(int connectionId);
         Task CheckAndNotifyExpiringConnections();

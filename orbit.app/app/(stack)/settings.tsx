@@ -21,6 +21,25 @@ export default function SettingsScreen() {
           <ThemedText style={styles.subtitle}>Manage your preferences</ThemedText>
         </View>
 
+        {/* Banking Section */}
+        <View style={styles.sectionContainer}>
+          <ThemedText type="subtitle" style={styles.sectionTitle}>
+            Banking
+          </ThemedText>
+
+          <TouchableOpacity
+            style={[styles.listItem, { marginTop: 12 }]}
+            onPress={() => router.push('/(stack)/bank-connections')}
+          >
+            <View style={{ flex: 1 }}>
+              <ThemedText style={{ fontSize: 14, fontWeight: '500' }}>Bank Connections</ThemedText>
+              <ThemedText style={{ fontSize: 12, opacity: 0.6, marginTop: 2 }}>
+                Connect or reconnect your bank accounts
+              </ThemedText>
+            </View>
+          </TouchableOpacity>
+        </View>
+
         {/* App Section */}
         <View style={styles.sectionContainer}>
           <ThemedText type="subtitle" style={styles.sectionTitle}>
