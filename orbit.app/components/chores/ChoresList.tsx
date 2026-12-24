@@ -43,7 +43,7 @@ export function ChoresList({
         <ThemedText style={[choresStyles.emptyTitle, { color: isDark ? '#d1d5db' : '#374151' }]}>
           No chores yet
         </ThemedText>
-        <ThemedText style={[choresStyles.emptySubtitle, { color: isDark ? '#6b7280' : '#9ca3af' }]}>
+        <ThemedText style={[choresStyles.emptySubtitle, { color: isDark ? '#7f8795' : '#727780' }]}>
           Add recurring household tasks to keep track of what needs doing
         </ThemedText>
         <TouchableOpacity
@@ -63,7 +63,7 @@ export function ChoresList({
     <View>
       {overdue.length > 0 && (
         <>
-          <ThemedText style={[choresStyles.sectionHeader, { color: '#ef4444' }]}>
+          <ThemedText style={[choresStyles.sectionHeader, { color: isDark ? '#f34847' : '#d83d3d' }]}>
             Overdue ({overdue.length})
           </ThemedText>
           {overdue.map((chore) => (

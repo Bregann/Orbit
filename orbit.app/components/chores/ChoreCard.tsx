@@ -17,6 +17,9 @@ interface ChoreCardProps {
 export function ChoreCard({ chore, isDark, onComplete, onEdit, onDelete }: ChoreCardProps) {
   const freqColour = getFrequencyColour(chore.frequency, isDark)
   const overdue = isOverdue(chore.nextDueDate)
+  // Text colours that meet WCAG AA contrast (4.5:1) on the card
+  const overdueText = isDark ? '#f34847' : '#d83d3d'
+  const doneText = isDark ? '#7f8795' : '#727780'
 
   return (
     <View
@@ -52,14 +55,14 @@ export function ChoreCard({ chore, isDark, onComplete, onEdit, onDelete }: Chore
             <ThemedText
               style={[
                 choresStyles.dueDateText,
-                overdue && { color: '#ef4444' },
+                overdue && { color: overdueText },
                 overdue && choresStyles.dueDateOverdue,
               ]}
             >
               {overdue ? '⚠ ' : ''}Due: {formatRelativeDate(chore.nextDueDate)}
             </ThemedText>
             {chore.lastCompletedAt && (
-              <ThemedText style={[choresStyles.dueDateText, { color: isDark ? '#6b7280' : '#9ca3af', fontSize: 11 }]}>
+              <ThemedText style={[choresStyles.dueDateText, { color: doneText, fontSize: 11 }]}>
                 Done: {formatShortDate(chore.lastCompletedAt)}
               </ThemedText>
             )}
