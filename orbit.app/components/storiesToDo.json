@@ -1,0 +1,23 @@
+[
+  "banking/BankPickerModal.tsx",
+  "calendar/AddEventModal.tsx",
+  "calendar/event-list-item.tsx",
+  "calendar/stat-card.tsx",
+  "chores/AddChoreModal.tsx",
+  "chores/EditChoreModal.tsx",
+  "dashboard/EventItem.tsx",
+  "dashboard/MoodButton.tsx",
+  "dashboard/QuickActionButton.tsx",
+  "haptic-tab.tsx",
+  "meal-planner/IngredientPickerModal.tsx",
+  "notes/AddNoteFolderModal.tsx",
+  "notes/AddNotePageModal.tsx",
+  "notes/EmojiPicker.tsx",
+  "notes/NoteEditor.tsx",
+  "notes/NotesList.tsx",
+  "shopping/ManageQuickAddItemsModal.tsx",
+  "themed-text.tsx",
+  "themed-view.tsx",
+  "ui/icon-symbol.ios.tsx",
+  "ui/icon-symbol.tsx"
+]

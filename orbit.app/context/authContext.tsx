@@ -102,7 +102,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     let previous = AppState.currentState
 
     const subscription = AppState.addEventListener('change', (next: AppStateStatus) => {
-      if (previous.match(/inactive|background/) && next === 'active') {
+      if (previous?.match(/inactive|background/) && next === 'active') {
         logAuthEvent('app_foreground')
         checkAuthStatus()
       } else if (next.match(/inactive|background/) && previous === 'active') {

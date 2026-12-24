@@ -29,7 +29,7 @@ export function ChoresList({
   if (isLoading) {
     return (
       <View style={choresStyles.emptyContainer}>
-        <ActivityIndicator size="large" color={isDark ? '#60a5fa' : '#3b82f6'} />
+        <ActivityIndicator size="large" color={isDark ? '#60a5fa' : '#3b82f6'} accessibilityLabel="Loading chores" />
       </View>
     )
   }

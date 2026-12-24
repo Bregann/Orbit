@@ -70,18 +70,24 @@ export function ChoreCard({ chore, isDark, onComplete, onEdit, onDelete }: Chore
           <TouchableOpacity
             style={[choresStyles.actionButton, { backgroundColor: '#22c55e20' }]}
             onPress={() => onComplete(chore.id)}
+            accessibilityRole="button"
+            accessibilityLabel={`Complete ${chore.name}`}
           >
             <IconSymbol name="checkmark.circle" size={20} color="#22c55e" />
           </TouchableOpacity>
           <TouchableOpacity
             style={[choresStyles.actionButton, { backgroundColor: isDark ? '#374151' : '#f3f4f6' }]}
             onPress={() => onEdit(chore)}
+            accessibilityRole="button"
+            accessibilityLabel={`Edit ${chore.name}`}
           >
             <IconSymbol name="pencil" size={18} color={isDark ? '#d1d5db' : '#374151'} />
           </TouchableOpacity>
           <TouchableOpacity
             style={[choresStyles.actionButton, { backgroundColor: '#ef444420' }]}
             onPress={() => onDelete(chore.id)}
+            accessibilityRole="button"
+            accessibilityLabel={`Delete ${chore.name}`}
           >
             <IconSymbol name="trash" size={18} color="#ef4444" />
           </TouchableOpacity>
