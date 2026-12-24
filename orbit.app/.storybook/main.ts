@@ -29,7 +29,8 @@ const storyMocks = (): Plugin => ({
       return mockedPackages[source]
     }
 
-    if (!source.startsWith('.') && !source.startsWith('@/')) {
+    // Vite's alias has already turned `@/...` into an absolute path by the time this runs
+    if (!source.startsWith('.') && !source.startsWith('@/') && !path.isAbsolute(source)) {
       return null
     }
 
