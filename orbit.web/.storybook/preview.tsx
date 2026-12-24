@@ -3,6 +3,7 @@ import '@mantine/notifications/styles.css'
 import '@mantine/charts/styles.css'
 import '@mantine/tiptap/styles.css'
 import '@mantine/dates/styles.css'
+import '@/css/darkErrorColour.css'
 import { mantineTheme } from '@/helpers/mantineTheme'
 import { MantineProvider } from '@mantine/core'
 import { Notifications, notifications } from '@mantine/notifications'
@@ -53,13 +54,6 @@ export default definePreview({
     // A story fails its test when it has an accessibility problem, not just a warning in the panel
     a11y: {
       test: 'error',
-      config: {
-        rules: [
-          // Mantine's default light colours (green, dimmed and similar text) fall short of WCAG AA contrast across the
-          // site. Fixing that is a theme change of its own; until then the contrast check shows in the panel only
-          { id: 'color-contrast', enabled: false },
-        ],
-      },
     },
   },
 })

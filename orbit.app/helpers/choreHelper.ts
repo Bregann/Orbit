@@ -31,31 +31,35 @@ export function getFrequencyLabel(freq: ChoreFrequencyType): string {
 
 /**
  * Returns a hex colour code for a chore frequency, with separate light/dark
- * variants to work across colour schemes.
+ * variants to work across colour schemes. The badge shows it as text on a
+ * faint tint of itself, so each is dark (or light) enough for that text to meet
+ * WCAG AA contrast (4.5:1).
  *
  * | Frequency  | Light      | Dark       |
  * |------------|------------|------------|
- * | Daily      | `#2563eb`  | `#4a9eff`  |
- * | Weekly     | `#3b82f6`  | `#60a5fa`  |
+ * | Daily      | `#235fe2`  | `#4a9eff`  |
+ * | Weekly     | `#2d66c4`  | `#60a5fa`  |
  * | Biweekly   | `#7c3aed`  | `#a78bfa`  |
- * | Monthly    | `#db2777`  | `#f472b6`  |
+ * | Monthly    | `#c22169`  | `#f472b6`  |
+ * | 6 Monthly  | `#b54207`  | `#fb923c`  |
+ * | Custom     | `#477506`  | `#a3e635`  |
  */
 export function getFrequencyColour(freq: ChoreFrequencyType, isDark: boolean): string {
   switch (freq) {
     case ChoreFrequencyType.Daily:
-      return isDark ? '#4a9eff' : '#2563eb'
+      return isDark ? '#4a9eff' : '#235fe2'
     case ChoreFrequencyType.Weekly:
-      return isDark ? '#60a5fa' : '#3b82f6'
+      return isDark ? '#60a5fa' : '#2d66c4'
     case ChoreFrequencyType.Biweekly:
       return isDark ? '#a78bfa' : '#7c3aed'
     case ChoreFrequencyType.Monthly:
-      return isDark ? '#f472b6' : '#db2777'
+      return isDark ? '#f472b6' : '#c22169'
     case ChoreFrequencyType.SixMonthly:
-      return isDark ? '#fb923c' : '#ea580c'
+      return isDark ? '#fb923c' : '#b54207'
     case ChoreFrequencyType.Custom:
-      return isDark ? '#a3e635' : '#65a30d'
+      return isDark ? '#a3e635' : '#477506'
     default:
-      return isDark ? '#9ca3af' : '#6b7280'
+      return isDark ? '#9ca3af' : '#636a77'
   }
 }
 

@@ -2,8 +2,10 @@ import addonA11y from '@storybook/addon-a11y'
 import addonDocs from '@storybook/addon-docs'
 import { definePreview } from '@storybook/react-native-web-vite'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { View } from 'react-native'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
+import { Colors } from '@/constants/theme'
 import { apiCalls, setApiMocks } from './mocks/apiClient'
 import { router } from './mocks/expoRouter'
 import type { ApiMocks } from './storyApi'
@@ -37,7 +39,7 @@ export default definePreview({
     window.__setStoryScheme?.(globals.scheme === 'dark' ? 'dark' : 'light')
   },
   decorators: [
-    (Story) => {
+    (Story, { globals }) => {
       // A fresh cache for every story, and no retries, so a failed request shows its error straight away
       const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } })
 
@@ -45,7 +47,10 @@ export default definePreview({
         <GestureHandlerRootView style={{ flex: 1 }}>
           <SafeAreaProvider initialMetrics={noInsets}>
             <QueryClientProvider client={queryClient}>
-              <Story />
+              {/* On the screen's background, as in the app, so text drawn straight on it is checked against it */}
+              <View style={{ flex: 1, backgroundColor: Colors[globals.scheme === 'dark' ? 'dark' : 'light'].background }}>
+                <Story />
+              </View>
             </QueryClientProvider>
           </SafeAreaProvider>
         </GestureHandlerRootView>
@@ -57,13 +62,6 @@ export default definePreview({
     // A story fails its test when it has an accessibility problem, not just a warning in the panel
     a11y: {
       test: 'error',
-      config: {
-        rules: [
-          // Much of the app's grey and coloured text falls short of WCAG AA contrast. Fixing that is a colour change of
-          // its own; until then the contrast check shows in the panel only
-          { id: 'color-contrast', enabled: false },
-        ],
-      },
     },
     // Tests run at the phone size the app is built for
     viewport: {
