@@ -175,7 +175,7 @@ export default function ChoresComponent() {
                 <ThemeIcon size="lg" radius="md" variant="light" color="teal">
                   <IconCalendarEvent size="1.2rem" />
                 </ThemeIcon>
-                <Title order={3} size="h4">Upcoming Schedule</Title>
+                <Title order={2} size="h4">Upcoming Schedule</Title>
               </Group>
             </Group>
             <Divider mb="md" />
@@ -238,7 +238,7 @@ export default function ChoresComponent() {
               <ThemeIcon size="lg" radius="md" variant="light" color="blue">
                 <IconHome size="1.2rem" />
               </ThemeIcon>
-              <Title order={3} size="h4">All Chores</Title>
+              <Title order={2} size="h4">All Chores</Title>
             </Group>
             <Badge variant="light">{chores.length} chores</Badge>
           </Group>

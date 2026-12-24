@@ -1,6 +1,6 @@
 import { ThemedText } from '@/components/themed-text';
 import { Colors } from '@/constants/theme';
-import { RecipeIngredient } from '@/interfaces/api/meal-planner/GetRecipesResponse';
+import type { RecipeIngredient } from '@/interfaces/api/meal-planner/AddRecipeRequest';
 import { useState } from 'react';
 import { Modal, ScrollView, TouchableOpacity, useColorScheme, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
