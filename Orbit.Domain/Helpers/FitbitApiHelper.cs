@@ -74,7 +74,8 @@ namespace Orbit.Domain.Helpers
 
             if (!response.IsSuccessStatusCode)
             {
-                Log.Error($"Failed to exchange code for tokens: {response.StatusCode} - {content}");
+                // The response isn't logged, here or below: Fitbit's errors can repeat the token that was sent
+                Log.Error($"Failed to exchange code for tokens: {response.StatusCode}");
                 throw new HttpRequestException($"Failed to exchange code for tokens: {response.StatusCode}");
             }
 
@@ -108,7 +109,7 @@ namespace Orbit.Domain.Helpers
 
             if (!response.IsSuccessStatusCode)
             {
-                Log.Error($"Failed to refresh Fitbit token: {response.StatusCode} - {content}");
+                Log.Error($"Failed to refresh Fitbit token: {response.StatusCode}");
                 throw new HttpRequestException($"Failed to refresh Fitbit token: {response.StatusCode}");
             }
 
@@ -149,7 +150,7 @@ namespace Orbit.Domain.Helpers
 
             if (!response.IsSuccessStatusCode)
             {
-                Log.Error($"Failed to get Fitbit profile: {response.StatusCode} - {content}");
+                Log.Error($"Failed to get Fitbit profile: {response.StatusCode}");
                 return null;
             }
 
@@ -171,7 +172,7 @@ namespace Orbit.Domain.Helpers
 
             if (!response.IsSuccessStatusCode)
             {
-                Log.Error($"Failed to get Fitbit daily activity: {response.StatusCode} - {content}");
+                Log.Error($"Failed to get Fitbit daily activity: {response.StatusCode}");
                 return null;
             }
 
