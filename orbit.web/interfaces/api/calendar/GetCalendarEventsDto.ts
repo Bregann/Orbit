@@ -19,6 +19,7 @@ export interface EventEntry {
   documentId: number | null
   documentFileName: string | null
   documentFileType: string | null
+  placeVisitId: number | null // Set on visits from the places map, which are edited there
 }
 
 export interface EventExceptionEntry {

@@ -22,6 +22,11 @@
         public int? DocumentId { get; set; } = null;
         public string? DocumentFileName { get; set; } = null;
         public string? DocumentFileType { get; set; } = null;
+
+        /// <summary>
+        /// Set on visits from the places map, which are edited there rather than in the calendar
+        /// </summary>
+        public int? PlaceVisitId { get; set; } = null;
     }
 
     public class EventExceptionEntry

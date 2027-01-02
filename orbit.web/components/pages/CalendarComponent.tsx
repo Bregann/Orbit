@@ -118,6 +118,10 @@ export default function CalendarComponent() {
       if (eventStartDate === dateStr) {
         matchingEvents.push(event)
       }
+      // A trip lasting several days shows on each of them
+      else if (!event.recurrenceRule && eventStartDate < dateStr && dateStr <= toApiDateString(event.endTime)) {
+        matchingEvents.push(event)
+      }
       // Check if this event has a recurrence rule and if this date matches
       else if (event.recurrenceRule) {
         try {
@@ -164,6 +168,11 @@ export default function CalendarComponent() {
     return events
       .filter(e => hasPassed(e))
       .sort((a, b) => b.startTime.localeCompare(a.startTime))
+  }
+
+  // Pins on the places map, so going back somewhere doesn't count twice
+  const getPlacesVisited = () => {
+    return new Set(getPastEvents().filter(e => e.placeVisitId !== null).map(e => e.eventLocation)).size
   }
 
   const getEventsThisMonth = () => {
@@ -305,7 +314,7 @@ export default function CalendarComponent() {
                   <IconMapPin size="1.2rem" />
                 </ThemeIcon>
               </Group>
-              <Text size="xl" fw={700}>{getPastEvents().length}</Text>
+              <Text size="xl" fw={700}>{getPlacesVisited()}</Text>
             </Card>
           </Grid.Col>
         </Grid>

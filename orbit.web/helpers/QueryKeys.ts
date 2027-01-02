@@ -42,5 +42,10 @@ export enum QueryKeys {
   CookHistory = 'cookHistory',
 
   // ── Chores ──
-  Chores = 'chores'
+  Chores = 'chores',
+
+  // ── Places ──
+  PlaceVisits = 'placeVisits',
+  PlaceLookUp = 'placeLookUp',
+  ShutterStreamAlbums = 'shutterStreamAlbums'
 }

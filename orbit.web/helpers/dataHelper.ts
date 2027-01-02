@@ -26,10 +26,13 @@ export interface EventType {
   hexColourCode: string
 }
 
+// Visits from the places map have no event type of their own, so the API gives them this one
+const placeEventType: EventType = { id: -1, eventTypeName: 'Place', hexColourCode: '#0ca678' }
+
 export const getEventTypeColour = (typeId: number, eventTypes: EventType[]) => {
-  return eventTypes.find(t => t.id === typeId)?.hexColourCode || '#6b7280'
+  return [...eventTypes, placeEventType].find(t => t.id === typeId)?.hexColourCode || '#6b7280'
 }
 
 export const getEventTypeLabel = (typeId: number, eventTypes: EventType[]) => {
-  return eventTypes.find(t => t.id === typeId)?.eventTypeName || 'Unknown'
+  return [...eventTypes, placeEventType].find(t => t.id === typeId)?.eventTypeName || 'Unknown'
 }

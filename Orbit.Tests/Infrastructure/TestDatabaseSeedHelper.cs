@@ -701,6 +701,47 @@ namespace Orbit.Tests.Infrastructure
             await context.SaveChangesAsync();
         }
 
+        public static async Task SeedTestPlaceVisits(AppDbContext context)
+        {
+            await context.PlaceVisits.AddRangeAsync(new List<PlaceVisit>
+            {
+                new PlaceVisit
+                {
+                    PlaceName = "Barcelona",
+                    Country = "Spain",
+                    Latitude = 41.3829,
+                    Longitude = 2.1774,
+                    VisitYear = 2017,
+                    CreatedAt = DateTime.UtcNow
+                },
+                new PlaceVisit
+                {
+                    PlaceName = "Keswick",
+                    Country = "United Kingdom",
+                    Latitude = 54.6013,
+                    Longitude = -3.1347,
+                    VisitYear = 2026,
+                    StartDate = new DateTime(2026, 5, 3, 0, 0, 0, DateTimeKind.Utc),
+                    EndDate = new DateTime(2026, 5, 6, 0, 0, 0, DateTimeKind.Utc),
+                    Notes = "Went for the walking",
+                    ShutterStreamAlbumId = 12,
+                    CreatedAt = DateTime.UtcNow
+                },
+                new PlaceVisit
+                {
+                    PlaceName = "Whitby",
+                    Latitude = 54.4863,
+                    Longitude = -0.6133,
+                    VisitYear = 2026,
+                    StartDate = new DateTime(2026, 8, 22, 0, 0, 0, DateTimeKind.Utc),
+                    EndDate = new DateTime(2026, 8, 22, 0, 0, 0, DateTimeKind.Utc),
+                    CreatedAt = DateTime.UtcNow
+                }
+            });
+
+            await context.SaveChangesAsync();
+        }
+
         public static async Task SeedMinimalData(AppDbContext context)
         {
             await SeedTestUser(context);
@@ -733,6 +774,7 @@ namespace Orbit.Tests.Infrastructure
             context.RemoveRange(context.MealPlanEntries);
             context.RemoveRange(context.Recipes);
             context.RemoveRange(context.JournalEntries);
+            context.RemoveRange(context.PlaceVisits);
             context.RemoveRange(context.NotePages);
             context.RemoveRange(context.NoteFolders);
             context.RemoveRange(context.UserRefreshTokens);

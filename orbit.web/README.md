@@ -28,6 +28,7 @@ The frontend web application for Orbit - a comprehensive personal finance tracke
 - **Notes**: Rich text editor with folders and organization
 - **Tasks**: Todo list with priorities and categories
 - **Calendar**: Event management with recurring events
+- **Places**: Map of everywhere you've been, by year
 - **Shopping Lists**: Organize shopping with quick-add items
 
 ### 📄 Documents

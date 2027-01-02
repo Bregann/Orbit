@@ -1058,6 +1058,46 @@ namespace Orbit.Domain.Helpers
             );
 
             await context.SaveChangesAsync();
+
+            // Places map: a trip, a return visit to the same spot, a day out and one where only the year is known
+            var thisYear = DateTime.UtcNow.Year;
+
+            await context.PlaceVisits.AddRangeAsync(
+                CreatePlaceVisit("Keswick", "United Kingdom", 54.6013, -3.1347, new DateTime(thisYear - 1, 5, 3), 4, "Went for the walking. Catbells in the rain, then the sun came out for the boat back."),
+                CreatePlaceVisit("Keswick", "United Kingdom", 54.6013, -3.1347, new DateTime(thisYear - 3, 9, 14), 2, "First time in the Lakes."),
+                CreatePlaceVisit("Reykjavík", "Iceland", 64.1460, -21.9422, new DateTime(thisYear - 2, 2, 10), 5, "Chasing the northern lights. Saw them on the last night."),
+                CreatePlaceVisit("Whitby", "United Kingdom", 54.4863, -0.6133, new DateTime(thisYear - 1, 8, 22), 1, "Fish and chips on the pier."),
+                new PlaceVisit
+                {
+                    PlaceName = "Barcelona",
+                    Country = "Spain",
+                    Latitude = 41.3829,
+                    Longitude = 2.1774,
+                    VisitYear = thisYear - 9,
+                    Notes = "School trip.",
+                    CreatedAt = DateTime.UtcNow
+                }
+            );
+
+            await context.SaveChangesAsync();
+        }
+
+        private static PlaceVisit CreatePlaceVisit(string placeName, string country, double latitude, double longitude, DateTime startDate, int days, string notes)
+        {
+            var startDateUtc = DateTime.SpecifyKind(startDate, DateTimeKind.Utc);
+
+            return new PlaceVisit
+            {
+                PlaceName = placeName,
+                Country = country,
+                Latitude = latitude,
+                Longitude = longitude,
+                VisitYear = startDate.Year,
+                StartDate = startDateUtc,
+                EndDate = startDateUtc.AddDays(days - 1),
+                Notes = notes,
+                CreatedAt = DateTime.UtcNow
+            };
         }
     }
 }

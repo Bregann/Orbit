@@ -32,7 +32,8 @@ import {
   IconNotebook,
   IconDeviceLaptop,
   IconToolsKitchen2,
-  IconSpray
+  IconSpray,
+  IconMap2
 } from '@tabler/icons-react'
 import { useRouter, usePathname } from 'next/navigation'
 import classes from '@/css/navigation.module.css'
@@ -72,6 +73,7 @@ export default function Navigation({ children }: { children: React.ReactNode }) 
     { label: 'Journal', icon: IconNotebook, href: '/journal' },
     { label: 'Mood Tracker', icon: IconMoodSmile, href: '/mood' },
     { label: 'Calendar', icon: IconCalendarEvent, href: '/calendar' },
+    { label: 'Places', icon: IconMap2, href: '/places' },
     { label: 'Notes', icon: IconNote, href: '/notes' },
     { label: 'Settings', icon: IconSettings, href: '/settings' },
   ]
@@ -122,8 +124,8 @@ export default function Navigation({ children }: { children: React.ReactNode }) 
           </Group>
 
           {/* Desktop Navigation - Full (large screens) */}
-          <ScrollArea type="never" style={{ flex: 1 }} mx="md" visibleFrom="lg">
-            <Group gap="xs" wrap="nowrap" justify="center">
+          <ScrollArea type="never" style={{ flex: 1 }} mx="xs" visibleFrom="lg">
+            <Group gap={2} wrap="nowrap" justify="center">
               {/* Main nav items */}
               {mainNavItems.map((item) => (
                 <Button

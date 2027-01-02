@@ -52,7 +52,30 @@ namespace Orbit.Domain.Services.Calendar
                 })
                 .ToArrayAsync();
 
-            var allEvents = events.Concat(choreEvents).ToArray();
+            // Visits where only the year is known have no day to go on
+            var placeEvents = await context.PlaceVisits
+                .Where(p => p.StartDate != null)
+                .Select(p => new EventEntry
+                {
+                    Id = p.Id + 2000000,
+                    StartTime = p.StartDate!.Value,
+                    EndTime = p.EndDate ?? p.StartDate!.Value,
+                    EventName = $"📍 {p.PlaceName}",
+                    EventLocation = p.Country != null ? $"{p.PlaceName}, {p.Country}" : p.PlaceName,
+                    Description = p.Notes,
+                    IsAllDay = true,
+                    CalendarEventTypeId = -1,
+                    CalendarEventTypeName = "Place",
+                    CalendarEventTypeColour = "#0ca678",
+                    RecurrenceRule = null,
+                    DocumentId = null,
+                    DocumentFileName = null,
+                    DocumentFileType = null,
+                    PlaceVisitId = p.Id
+                })
+                .ToArrayAsync();
+
+            var allEvents = events.Concat(choreEvents).Concat(placeEvents).ToArray();
 
             var eventExceptions = await context.CalendarEventExceptions.Select(x => new EventExceptionEntry
             {

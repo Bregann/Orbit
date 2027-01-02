@@ -52,5 +52,7 @@ namespace Orbit.Domain.Database.Context
         public DbSet<RecipeCookHistory> RecipeCookHistory { get; set; } = null!;
 
         public DbSet<Chore> Chores { get; set; } = null!;
+
+        public DbSet<PlaceVisit> PlaceVisits { get; set; } = null!;
     }
 }
