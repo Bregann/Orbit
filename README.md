@@ -49,7 +49,7 @@ Orbit is a full-stack finance tracker that helps you manage transactions, budget
 - **ORM**: Entity Framework Core 10
 - **API**: RESTful with JWT authentication
 - **Background Jobs**: Hangfire for scheduled tasks
-- **Logging**: Serilog with Seq integration
+- **Logging**: Serilog, sent to Project Monitor
 
 **Frontend (orbit.web)**
 - **Framework**: Next.js 16 (App Router)
@@ -262,7 +262,7 @@ To be added
 Logs are written to:
 - **Console**: For development debugging
 - **File**: Rolling daily logs in `/app/Logs/`
-- **Seq**: Centralized log aggregation (optional)
+- **Project Monitor**: All the projects' logs in one place, with warnings and errors passed on to Telegram (when the `ProjectMonitorApiKey` setting is there)
 
 ### Log Levels
 
