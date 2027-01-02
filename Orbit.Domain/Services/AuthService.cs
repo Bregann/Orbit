@@ -49,19 +49,19 @@ namespace Orbit.Domain.Services
 
         public async Task<LoginUserResponse> LoginUser(LoginUserRequest request)
         {
-            Log.Information($"Logging in user {request.Email}");
+            Log.Information("Logging in user");
 
             var user = await context.Users.FirstOrDefaultAsync(u => u.Email == request.Email.ToLower().Trim());
 
             if (user == null)
             {
-                Log.Information($"User not found {request.Email}");
+                Log.Information("Login failed: user not found");
                 throw new UnauthorizedException("User not found");
             }
 
             if (_passwordHasher.VerifyHashedPassword(user, user.PasswordHash, request.Password) == PasswordVerificationResult.Failed)
             {
-                Log.Information($"Invalid password for user {request.Email}");
+                Log.Information($"Invalid password for user {user.Id}");
                 throw new UnauthorizedException("Invalid password");
             }
 
@@ -70,7 +70,7 @@ namespace Orbit.Domain.Services
 
             await SaveRefreshToken(refreshToken, user.Id);
 
-            Log.Information($"User logged in {request.Email}");
+            Log.Information($"User logged in {user.Id}");
 
             return new LoginUserResponse
             {

@@ -66,7 +66,7 @@ namespace Orbit.Domain.Services.Finance
 
                 await commonsSender.SendPushNotification("New Transaction Added", $"A new transaction has been added: {merchantName} - £{positiveTransactionAmount / 100.0:0.00}");
 
-                Log.Information($"[Monzo Transactions Job] Added transaction {transaction.Id} - {merchantName} - £{positiveTransactionAmount / 100.0:0.00}");
+                Log.Information($"[Monzo Transactions Job] Added transaction {transaction.Id}");
             }
         }
 
@@ -205,7 +205,7 @@ namespace Orbit.Domain.Services.Finance
 
                 await commonsSender.SendPushNotification("New Transaction Added", $"A new transaction has been added: {merchantName} - £{positiveTransactionAmount / 100.0:0.00}");
 
-                Log.Information($"[Open Banking Transactions Job] Added transaction {transaction.TransactionId} - {merchantName} - £{positiveTransactionAmount / 100.0:0.00}");
+                Log.Information($"[Open Banking Transactions Job] Added transaction {transaction.TransactionId}");
             }
         }
 
@@ -238,7 +238,7 @@ namespace Orbit.Domain.Services.Finance
                     transaction.Processed = true;
                     await context.SaveChangesAsync();
 
-                    Log.Information($"[Automatic Transaction] Applied pot to transaction {transaction.Id} - {transaction.MerchantName} - £{transaction.TransactionAmount / 100.0:0.00}");
+                    Log.Information($"[Automatic Transaction] Applied pot to transaction {transaction.Id}");
                 }
             }
         }
