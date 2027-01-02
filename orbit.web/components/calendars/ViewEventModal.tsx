@@ -20,10 +20,12 @@ import {
   IconSun,
   IconTrash,
   IconEdit,
+  IconMap2,
   IconDownload,
   IconCheck,
   IconX
 } from '@tabler/icons-react'
+import Link from 'next/link'
 import { useState } from 'react'
 import { useDisclosure } from '@mantine/hooks'
 import RecurringActionModal from './RecurringActionModal'
@@ -224,6 +226,7 @@ export default function ViewEventModal({ opened, onClose, event, onDelete, onEdi
               </ThemeIcon>
               <Text size="sm">
                 {formatDate(viewingEvent.startTime)}
+                {toApiDateString(viewingEvent.endTime) > toApiDateString(viewingEvent.startTime) && ` - ${formatDate(viewingEvent.endTime)}`}
                 {!viewingEvent.isAllDay && viewingEvent.startTime.split('T')[1] && (
                   <> at {viewingEvent.startTime.split('T')[1].substring(0, 5)}{viewingEvent.endTime.split('T')[1] && ` - ${viewingEvent.endTime.split('T')[1].substring(0, 5)}`}</>
                 )}
@@ -291,25 +294,36 @@ export default function ViewEventModal({ opened, onClose, event, onDelete, onEdi
           <Divider />
 
           <Group justify="space-between">
-            <Group>
-              {onEdit && (
+            {viewingEvent.placeVisitId !== null ? (
+              <Button
+                component={Link}
+                href={`/places?visit=${viewingEvent.placeVisitId}`}
+                variant="light"
+                leftSection={<IconMap2 size="1rem" />}
+              >
+                View on Map
+              </Button>
+            ) : (
+              <Group>
+                {onEdit && (
+                  <Button
+                    variant="light"
+                    leftSection={<IconEdit size="1rem" />}
+                    onClick={handleEditClick}
+                  >
+                    Edit
+                  </Button>
+                )}
                 <Button
                   variant="light"
-                  leftSection={<IconEdit size="1rem" />}
-                  onClick={handleEditClick}
+                  color="red"
+                  leftSection={<IconTrash size="1rem" />}
+                  onClick={handleDeleteClick}
                 >
-                  Edit
+                  Delete
                 </Button>
-              )}
-              <Button
-                variant="light"
-                color="red"
-                leftSection={<IconTrash size="1rem" />}
-                onClick={handleDeleteClick}
-              >
-                Delete
-              </Button>
-            </Group>
+              </Group>
+            )}
             <Button variant="light" onClick={onClose}>Close</Button>
           </Group>
         </Stack>

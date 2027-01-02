@@ -59,9 +59,13 @@ namespace Orbit.Domain.Services.MoodTracker
                 .OrderByDescending(year => year)
                 .ToListAsync();
 
-            if (years.Count == 0)
+            // The page opens on the current year, so it has to be listed before its first mood is recorded.
+            // Moods can't be recorded for future dates, so it's always the newest
+            var currentYear = DateTime.UtcNow.Year;
+
+            if (!years.Contains(currentYear))
             {
-                years.Add(DateTime.UtcNow.Year);
+                years.Insert(0, currentYear);
             }
 
             return new GetAvailableYearsResponse

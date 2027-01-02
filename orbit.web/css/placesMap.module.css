@@ -1,0 +1,53 @@
+/* placesMap.module.css */
+
+/* .map is doubled up throughout so these win over Leaflet's own rules, whatever order the stylesheets load in.
+   Leaflet's layers go up to z-index 1000. Keeping them in their own stack stops them covering the header and modals */
+.map.map {
+  height: 100%;
+  isolation: isolate;
+  font-family: inherit;
+  background-color: var(--mantine-color-default-hover);
+}
+
+.pin {
+  cursor: pointer;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+}
+
+.pin:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* The map tiles only come in light colours, so dark mode flips them and turns the hues back round */
+[data-mantine-color-scheme='dark'] .map.map :global(.leaflet-tile-pane) {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.85);
+}
+
+.map.map :global(.leaflet-popup-content-wrapper),
+.map.map :global(.leaflet-popup-tip),
+.map.map :global(.leaflet-tooltip),
+.map.map :global(.leaflet-bar a) {
+  color: var(--mantine-color-text);
+  background-color: var(--mantine-color-body);
+  border-color: var(--mantine-color-default-border);
+}
+
+.map.map :global(.leaflet-tooltip-top::before) {
+  border-top-color: var(--mantine-color-body);
+}
+
+.map.map :global(a.leaflet-popup-close-button) {
+  color: var(--mantine-color-text);
+}
+
+.map.map :global(.leaflet-control-attribution) {
+  color: var(--mantine-color-text);
+  background-color: var(--mantine-color-body);
+}
+
+.map.map :global(.leaflet-control-attribution a) {
+  color: var(--mantine-color-anchor);
+  text-decoration: underline;
+}

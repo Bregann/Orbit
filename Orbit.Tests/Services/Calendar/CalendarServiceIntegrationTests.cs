@@ -53,6 +53,29 @@ namespace Orbit.Tests.Services.Calendar
         }
 
         [Test]
+        public async Task GetCalendarEvents_ShouldIncludePlaceVisitsThatHaveDates()
+        {
+            // Arrange
+            await TestDatabaseSeedHelper.SeedTestPlaceVisits(DbContext);
+            var keswick = DbContext.PlaceVisits.First(p => p.PlaceName == "Keswick");
+
+            // Act
+            var result = await _calendarService.GetCalendarEvents();
+
+            // Assert
+            var placeEvents = result.Events.Where(e => e.PlaceVisitId != null).ToArray();
+            Assert.That(placeEvents, Has.Length.EqualTo(2));
+
+            var keswickEvent = placeEvents.Single(e => e.PlaceVisitId == keswick.Id);
+            Assert.That(keswickEvent.EventName, Is.EqualTo("📍 Keswick"));
+            Assert.That(keswickEvent.EventLocation, Is.EqualTo("Keswick, United Kingdom"));
+            Assert.That(keswickEvent.Description, Is.EqualTo("Went for the walking"));
+            Assert.That(keswickEvent.StartTime, Is.EqualTo(keswick.StartDate));
+            Assert.That(keswickEvent.EndTime, Is.EqualTo(keswick.EndDate));
+            Assert.That(keswickEvent.IsAllDay, Is.True);
+        }
+
+        [Test]
         public async Task GetCalendarEventTypes_ShouldReturnAllEventTypes()
         {
             // Act

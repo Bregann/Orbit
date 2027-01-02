@@ -29,6 +29,7 @@ Orbit is a full-stack finance tracker that helps you manage transactions, budget
 - **Tasks**: Todo management with priorities and categories
 - **Calendar**: Event scheduling with recurring event support
 - **Shopping Lists**: Organize shopping with quick-add common items
+- **Places**: Map of everywhere you've been by year, with notes, ShutterStream albums and a place in the calendar
 
 ### 📄 Document Management
 - Upload and categorize important documents
@@ -200,6 +201,7 @@ Authorization: Bearer <token>
 - `GET /api/Tasks/GetTasks` - Task list
 - `GET /api/Calendar/GetCalendarEvents` - Calendar events
 - `GET /api/Journal/GetJournalEntries` - Journal entries
+- `GET /api/Places/GetPlaceVisits` - Visits on the places map
 - `GET /api/Notes/GetNotePagesAndFolders` - Notes structure
 - `GET /api/Shopping/GetShoppingListItems` - Shopping list
 

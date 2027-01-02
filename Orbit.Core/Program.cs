@@ -37,6 +37,8 @@ using Orbit.Domain.Interfaces.Api.MealPlanner;
 using Orbit.Domain.Services.MealPlanner;
 using Orbit.Domain.Interfaces.Api.Chores;
 using Orbit.Domain.Services.Chores;
+using Orbit.Domain.Interfaces.Api.Places;
+using Orbit.Domain.Services.Places;
 using Orbit.Core;
 
 #if DEBUG
@@ -100,8 +102,11 @@ builder.Services.AddScoped<IGoCardlessService, GoCardlessService>();
 builder.Services.AddScoped<IAssetsService, AssetsService>();
 builder.Services.AddScoped<IMealPlannerService, MealPlannerService>();
 builder.Services.AddScoped<IChoresService, ChoresService>();
+builder.Services.AddScoped<IPlacesService, PlacesService>();
 builder.Services.AddHttpClient<ICommsSenderClient, CommsSenderClient>();
 builder.Services.AddHttpClient<IProjectMonitorClient, ProjectMonitorClient>(c => c.Timeout = TimeSpan.FromSeconds(10));
+builder.Services.AddHttpClient<IShutterStreamClient, ShutterStreamClient>(c => c.Timeout = TimeSpan.FromSeconds(10));
+builder.Services.AddHttpClient<IPlaceSearchClient, PlaceSearchClient>(c => c.Timeout = TimeSpan.FromSeconds(10));
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>

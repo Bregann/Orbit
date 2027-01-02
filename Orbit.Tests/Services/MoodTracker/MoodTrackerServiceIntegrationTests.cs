@@ -270,6 +270,23 @@ namespace Orbit.Tests.Services.MoodTracker
         }
 
         [Test]
+        public async Task GetAvailableYears_ShouldIncludeCurrentYear_WhenOnlyPastYearsHaveEntries()
+        {
+            // Arrange
+            DbContext.MoodTrackerEntries.RemoveRange(DbContext.MoodTrackerEntries);
+            await DbContext.SaveChangesAsync();
+
+            var currentYear = DateTime.UtcNow.Year;
+            await TestDatabaseSeedHelper.SeedTestMoodTrackerEntry(DbContext, MoodTrackerEnum.Good, new DateTime(currentYear - 1, 12, 31));
+
+            // Act
+            var result = await _moodTrackerService.GetAvailableYears();
+
+            // Assert
+            Assert.That(result.Years, Is.EqualTo(new[] { currentYear, currentYear - 1 }));
+        }
+
+        [Test]
         public async Task GetAvailableYears_ShouldReturnYearsInDescendingOrder()
         {
             // Arrange
@@ -421,8 +438,8 @@ namespace Orbit.Tests.Services.MoodTracker
         [Test]
         public async Task RecordMoodForDate_ShouldAllowMultipleEntriesInSameYear()
         {
-            // Arrange
-            var year = DateTime.UtcNow.Year;
+            // Arrange - Last year, as the first days of this one can still be in the future
+            var year = DateTime.UtcNow.Year - 1;
             var dates = Enumerable.Range(1, 5)
                 .Select(day => new DateTime(year, 1, day))
                 .ToList();
